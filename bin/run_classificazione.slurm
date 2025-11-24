@@ -2,10 +2,10 @@
 #SBATCH --job-name=cervino_classificazione
 #SBATCH --output=/scratch/jan.beutel/slurm_logs/cervino_classificazione_%A_%a.log
 #SBATCH --error=/scratch/jan.beutel/slurm_logs/cervino_classificazione_%A_%a.err
-#SBATCH --time=2:00:00
+###SBATCH --time=2:00:00
 #SBATCH --mem=25G
-#SBATCH --cpus-per-task=4
-#SBATCH --partition=IFIgpuL40S
+#SBATCH --cpus-per-task=2
+#SBATCH --partition=IFIall
 
 # --- Configuration ---
 NETWORK=1I
@@ -50,7 +50,7 @@ TOTAL_TASKS=${#STATION_LIST[@]}
 # --- SLURM dynamic setup ---
 if [ -z "$SLURM_ARRAY_TASK_ID" ]; then
     echo "Submitting ${TOTAL_TASKS} jobs (max 8 concurrent)..."
-    sbatch --array=0-$((TOTAL_TASKS - 1))%10 "$0"
+    sbatch --array=0-$((TOTAL_TASKS - 1))%20 "$0"
     exit 0
 fi
 

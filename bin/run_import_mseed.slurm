@@ -2,8 +2,8 @@
 #SBATCH --job-name=cervino_import_mseed
 #SBATCH --output=/scratch/jan.beutel/slurm_logs/cervino_import_mseed_%A_%a.log
 #SBATCH --error=/scratch/jan.beutel/slurm_logs/cervino_import_mseed_%A_%a.err
-#SBATCH --mem=40G
-#SBATCH --cpus-per-task=2
+#SBATCH --mem=60G
+#SBATCH --cpus-per-task=4
 #SBATCH --partition=IFIall
 
 # --- Configuration ---
@@ -48,8 +48,8 @@ TOTAL_TASKS=${#STATION_LIST[@]}
 
 # --- SLURM dynamic setup ---
 if [ -z "$SLURM_ARRAY_TASK_ID" ]; then
-    echo "Submitting ${TOTAL_TASKS} jobs (max 8 concurrent)..."
-    sbatch --array=0-$((TOTAL_TASKS - 1))%16 "$0"
+    echo "Submitting ${TOTAL_TASKS} jobs (max 12 concurrent)..."
+    sbatch --array=0-$((TOTAL_TASKS - 1))%24 "$0"
     exit 0
 fi
 

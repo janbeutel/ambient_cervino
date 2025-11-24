@@ -3,7 +3,7 @@
 
 % Define the stations and their corresponding years
 NETWORK = '1I';
-stations = {'MH36', 'MH38', 'MH44', 'MH54', 'MH48'};
+stations = {'MH36', 'MH38', 'MH44', 'MH48', 'MH54'};
 
 years_by_station.MH36 = [2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025];
 years_by_station.MH38 = [2015 2016 2017 2018 2019];
@@ -14,7 +14,7 @@ years_by_station.MH54 = [2019 2020];
 % Define locations per station
 locations_by_station.MH36 = {'A'};
 locations_by_station.MH38 = {'A'};
-locations_by_station.MH44 = {'B'};
+locations_by_station.MH44 = {'A'};
 locations_by_station.MH48 = {'A', 'B'};
 locations_by_station.MH54 = {'A'};
 

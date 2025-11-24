@@ -157,8 +157,8 @@ function CERVINO_plot_hilbert(network, year, station, location)
 
         data_directory = "../results/classification/" + network + "/" + station + "/" + year + "/";
         % List all .miniseed files in the directory
-        filelist = dir(fullfile(data_directory, network + "." + station + "." + location + "." + channel + '*.mat'));
-        TOT = size(filelist,1);
+        % filelist = dir(fullfile(data_directory, "classification_" + station + "." + location + "." + channel + '*.mat'));
+        % TOT = size(filelist,1);
 
         filename=["classification_" + station + "." + location + "." + channel + "." + year + ".mat"];
         load(data_directory + filename) 
@@ -292,6 +292,7 @@ function CERVINO_plot_hilbert(network, year, station, location)
         savename = "hilbert2_" + station + "." + location + "." + channel + "." + year;
         saveas(gcf, fullfile(savedir, savename + ".jpg"))
         %  saveas(gcf,[savename '_norm.fig'])  
+        % disp("Done.");
     end
 end
 

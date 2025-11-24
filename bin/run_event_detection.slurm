@@ -4,7 +4,7 @@
 #SBATCH --error=/scratch/jan.beutel/slurm_logs/cervino_event_detection_%A_%a.err
 # SBATCH --time=12:00:00
 #SBATCH --mem=25G
-#SBATCH --cpus-per-task=4
+#SBATCH --cpus-per-task=2
 #SBATCH --partition=IFIall
 
 # --- Configuration ---

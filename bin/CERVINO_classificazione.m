@@ -15,7 +15,9 @@ function CERVINO_classificazione(network, year, station, location, channel)
         mkdir(savedir);         % create folder if it doesn't exist
     end
 
-fprintf("Running CERVINO_classificazione for year %s, station %s, location %s, channel %s, %d\n", year, station, location, channel, TOT)
+    fprintf("Running CERVINO_classificazione for year %s, station %s, location %s, channel %s, %d\n", year, station, location, channel, TOT)
+
+    Hilbert = zeros(TOT, 10); % TOT rows, 10 columns
 
     for ite= 1:1:TOT
         fprintf("Event %d, station %s, channel %s, %s\n", ite, station, channel, filelist(ite).name)
@@ -23,10 +25,34 @@ fprintf("Running CERVINO_classificazione for year %s, station %s, location %s, c
         % get the file name:
         folder = filelist(ite).folder;
         filename = filelist(ite).name;
-        load(folder + "/" + filename) 
+        filepath = fullfile(folder, filename); % safer than string concatenation
 
-        L=length(SIG);
-        SR=1/FS;
+        try
+            load(filepath); % load into a struct
+        catch ME
+            warning('Failed to load %s: %s', filepath, ME.message);
+            continue; % skip this file
+        end
+
+        % % Check if SIG exists
+        % if isfield(data, 'SIG')
+        %     SIG = data.SIG;
+        %     L = length(SIG);
+        % else
+        %     warning('SIG not found in %s', filepath);
+        %     continue;
+        % end
+
+        % % Check FS
+        % if isfield(data, 'FS')
+        %     SR = 1 / data.FS;
+        % else
+        %     warning('FS not found in %s. Using default.', filepath);
+        %     SR = 1 / 100; % or another default
+        % end
+
+        L = length(SIG);
+        SR = 1/FS;
 
         year=str2num(filename(17:20));
         month=str2num(filename(21:22));
@@ -71,27 +97,32 @@ fprintf("Running CERVINO_classificazione for year %s, station %s, location %s, c
         % Trova gli indici in cui il segnale supera la soglia
         above_threshold = find(envelope >= threshold);
 
-        % Calcola la Bracketed Duration (da primo a ultimo campione sopra soglia) P3
-        if isempty(above_threshold)
-            bracketed_dur = 0;
-            uniform_dur = 0;
-        else
+        % Inizializza le variabili
+        bracketed_dur = 0;
+        uniform_dur = 0;
+        a = NaN; b = NaN; c = NaN;
+
+        if ~isempty(above_threshold)
+            % Calcola la Bracketed Duration (da primo a ultimo campione sopra soglia) P3
             bracketed_dur = (above_threshold(end) - above_threshold(1)) / FS;
 
             % Calcola la Uniform Duration (somma durata intervalli sopra soglia) P4
             uniform_dur = numel(above_threshold) / FS;
+
+            % Increasing/Decreasing time ratio
+            a = t(above_threshold(1));      % primo campione sopra soglia
+            b = t(timax);                   % tempo massimo (assumo timax è definito)
+            c = t(above_threshold(end));    % ultimo campione sopra soglia
+        else
+            % Nessun campione sopra soglia → logga o gestisci
+            warning('Nessun valore sopra soglia per questo evento.');
         end
 
-        P3=bracketed_dur;
-        P3bis=uniform_dur;
+        % Assegna alle variabili di output
+        P3    = bracketed_dur;
+        P3bis = uniform_dur;
+        P3ter = t(end); % lunghezza totale del file
 
-        % Lenght of the event file
-        P3ter=t(end);
-
-        % Increasing/Decreasing time ratio
-        a=t(above_threshold(1));
-        b=t(timax);
-        c=t(above_threshold(end));
 
         t_increasing=b-a;
         t_decreasing=c-b;

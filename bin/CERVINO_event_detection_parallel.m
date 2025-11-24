@@ -20,7 +20,7 @@ function CERVINO_event_detection_parallel(network, year, station, location, chan
    savedir = "../results/events_parallel/" + network + "/" + station + "/" + year + "/" + channel;
    if ~exist(savedir,'dir'), mkdir(savedir); end
 
-   logfile = "../results/events_parallel/" + network + "/" + station + "/" + year + "/" + location + "." + channel + "_" + year + ".csv";
+   logfile = "../results/events_parallel/" + network + "/" + station + "/" + year + "/" + station + "." + location + "." + channel + "_" + year + ".csv";
    if exist(logfile,'file'), delete(logfile); end
 
    % Predefine edp (event detection parameters)

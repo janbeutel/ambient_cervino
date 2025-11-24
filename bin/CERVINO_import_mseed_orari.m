@@ -24,8 +24,8 @@ function CERVINO_import_mseed_orari(network, year, station, location, channel)
 
     sens = 800; % V·s/m
 
-    % data_directory = "/mnt/ifi/nes/research/geophones/binaries/" + network + "/" + station + "/" + year + "/" + channel;
-    data_directory = "../../../binaries/" + network + "/" + station + "/" + year + "/" + channel;
+    data_directory = "/mnt/ifi/nes/research/geophones/binaries/" + network + "/" + station + "/" + year + "/" + channel;
+    % data_directory = "../../../binaries/" + network + "/" + station + "/" + year + "/" + channel;
 
     % List all .miniseed files in the directory
     filelist = dir(fullfile(data_directory, network + "." + station + "." + location + "." + channel + '*.miniseed'));

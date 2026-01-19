@@ -3,16 +3,16 @@
 #SBATCH --output=/scratch/jan.beutel/slurm_logs/cervino_import_mseed_%A_%a.log
 #SBATCH --error=/scratch/jan.beutel/slurm_logs/cervino_import_mseed_%A_%a.err
 #SBATCH --mem=60G
-#SBATCH --cpus-per-task=4
+#SBATCH --cpus-per-task=28
 #SBATCH --partition=IFIall
 
 # --- Configuration ---
 NETWORK=1I
 CHANNELS=(EHE.D EHN.D EHZ.D)
-YEARS_MH36=(2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025)
+YEARS_MH36=(2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025 2026)
 YEARS_MH38=(2015 2016 2017 2018 2019)
 YEARS_MH44=(2018 2019 2020 2021 2022 2023 2024 2025)
-YEARS_MH48=(2019 2020 2021 2022 2023 2024 2025)
+YEARS_MH48=(2019 2020 2021 2022 2023 2024 2025 2026)
 YEARS_MH54=(2019 2020)
 
 # Define locations for each station
@@ -49,7 +49,7 @@ TOTAL_TASKS=${#STATION_LIST[@]}
 # --- SLURM dynamic setup ---
 if [ -z "$SLURM_ARRAY_TASK_ID" ]; then
     echo "Submitting ${TOTAL_TASKS} jobs (max 12 concurrent)..."
-    sbatch --array=0-$((TOTAL_TASKS - 1))%24 "$0"
+    sbatch --array=0-$((TOTAL_TASKS - 1))%12 "$0"
     exit 0
 fi
 

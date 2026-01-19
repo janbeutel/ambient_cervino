@@ -50,7 +50,7 @@ TOTAL_TASKS=${#STATION_LIST[@]}
 # --- SLURM dynamic setup ---
 if [ -z "$SLURM_ARRAY_TASK_ID" ]; then
     echo "Submitting ${TOTAL_TASKS} jobs (max 8 concurrent)..."
-    sbatch --array=0-$((TOTAL_TASKS - 1))%10 "$0"
+    sbatch --array=0-$((TOTAL_TASKS - 1))%12 "$0"
     exit 0
 fi
 

@@ -12,7 +12,7 @@ function CERVINO_azimuth(network, year, station, location, channel)
     filelist = dir(fullfile(data_directory, network + "." + station + "." + location + "." + channel + '*.mat'));
     TOT = size(filelist,1)
 
-    savedir = "../data/" + network + "/"+ station + "/" + year;
+    savedir = "../results/azimuth/" + network + "/"+ station + "/" + year
     if ~exist(savedir, 'dir')  % check if folder exists
         mkdir(savedir);         % create folder if it doesn't exist
     end
@@ -250,7 +250,7 @@ function CERVINO_azimuth(network, year, station, location, channel)
         sta=1;
         massimi(ite,:)=[fmax rad2deg(tmax)];                  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-        %%%%%%%%%%%%%%%AFFICHAGE
+        % %%%%%%%%%%%%%%%AFFICHAGE
         % %Lissage du diagramme-----------------------------------------------------
         % for FQ=1:size(Super_azimuth,1)
         %     Super_azimuth(FQ,:)=smooth(Super_azimuth(FQ,:),5,'moving');
@@ -268,7 +268,7 @@ function CERVINO_azimuth(network, year, station, location, channel)
         % xx=xx';
         % yy=yy';
 
-        %Representation graphique--------------------------------------------------
+        % %Representation graphique--------------------------------------------------
 
         % %title(sta,'FontSize',14,'FontWeight','bold','color',[.2 .2 .2])
         % hold on
@@ -318,20 +318,20 @@ function CERVINO_azimuth(network, year, station, location, channel)
         % %save(varname, 'Super_azimuth', 'theta', 'f');
         % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%5
 
-        % %  saveas(gcf,[varname,'.jpg'])   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-        % %  saveas(gcf,[varname,'.fig'])
+        % saveas(gcf,[varname,'.jpg'])   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+        % saveas(gcf,[varname,'.fig'])
 
         % clear xx yy Super_azimuth    %%%%%%%%%%%%%%%
 
         % close all
         % clear -FilList -ite -TOT -Site -Plan
-        clearvars -except filelist TOT ite TOT Site Plan massimi FS savedir network station year location channel
+        clearvars -except filelist TOT ite TOT Site Plan massimi theta f DVec FS savedir network station year location channel
         close all
     end
 
     % cd('E:\Valeria\CERVINO\MH36\AZIMUTH_2015_2025')
     % save Massimi massimi theta f DVec
-    savename=["azimuth_" + station + "." + location + "." + channel + "." + year + ".mat"];
+    savename=["azimuth_" + station + "." + location + "." + channel + "." + year + ".mat"]
     save(savedir + "/" + savename, "massimi", "theta", "f", "DVec")
 end
     

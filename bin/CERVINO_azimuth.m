@@ -123,16 +123,11 @@ function CERVINO_azimuth(network, year, station, location, channel)
         
         x=linspace(datenum(DVec(ite,:)),datenum(DVec(ite,:))+(1/24),3600*FS);
             
-            
         %%%%%%%%%%%%%%%%%%Debut main%%%%%%%%%%%%%%%%%%%%
         Daz=Daz*pi/180; %en rad
         theta=0:Daz:pi;
 
         vect_fz=(fs_decim/2)*linspace(0,1,nfft/2+1); %construction du vecteur frequence
-        % func_save_vecteur_frequence(Chemin,Site,Capteur_traite,vect_f_name,vect_fz); %save vect_fz
-        % clear Chemin vect_f_name
-        % FIG1=figure('Units','centimeters','Position',[1 1 15 15],'Visible','on','color', [1 1 1]);
-        % FIG1=figure('Visible','on','color', [1 1 1], 'Name',filename);
 
         %NORD
         tV_H=x;
@@ -144,8 +139,7 @@ function CERVINO_azimuth(network, year, station, location, channel)
         
         %FFT
         [f_H,S_H]=func_spectre_puissance_c(dV_H,fs_H,nfft,apodisation);
-        
-        
+                
         %EST
         tV_L=x;
         dV_L=trace_v(:,3);
@@ -222,10 +216,9 @@ function CERVINO_azimuth(network, year, station, location, channel)
         Somme_azimuth_range=Somme_azimuth(:,:);
         Vect_f_range=Vect_f(1,:);
 
-        % fmin=9;
-        % fmax=35;
         fmin=9;
-        fmax=35;
+        % fmax=35;
+        fmax=50;
         Daz=1; %pas azimutal en degr�s
         Daz=Daz*pi/180; %en rad
         % 
@@ -325,13 +318,13 @@ function CERVINO_azimuth(network, year, station, location, channel)
 
         % close all
         % clear -FilList -ite -TOT -Site -Plan
-        clearvars -except filelist TOT ite TOT Site Plan massimi theta f DVec FS savedir network station year location channel
+        clearvars -except filelist TOT ite TOT Site Plan fmax massimi theta f DVec FS savedir network station year location channel
         close all
     end
 
     % cd('E:\Valeria\CERVINO\MH36\AZIMUTH_2015_2025')
     % save Massimi massimi theta f DVec
-    savename=["azimuth_" + station + "." + location + "." + channel + "." + year + ".mat"]
+    savename=["azimuth_" + fmax + "hz_" + station + "." + location + "." + channel + "." + year + ".mat"]
     save(savedir + "/" + savename, "massimi", "theta", "f", "DVec")
 end
     

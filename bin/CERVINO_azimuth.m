@@ -111,6 +111,14 @@ function CERVINO_azimuth(network, year, station, location, channel)
         N=N-Nm;
         E=E-Em;
 
+        % Band pass filter 
+        % [b,a] = butter(4, [8 40]/(FS/2), 'bandpass');
+        % [b,a] = butter(4, [8 55]/(FS/2), 'bandpass');
+
+        % N = filtfilt(b,a,N);
+        % E = filtfilt(b,a,E);
+        % V = filtfilt(b,a,V);
+
         trace_v=[V N E];
 
         year=str2num(filename(17:20));
@@ -219,6 +227,7 @@ function CERVINO_azimuth(network, year, station, location, channel)
         fmin=9;
         % fmax=35;
         fmax=50;
+        fmax_limit= fmax;
         Daz=1; %pas azimutal en degr�s
         Daz=Daz*pi/180; %en rad
         % 
@@ -229,7 +238,7 @@ function CERVINO_azimuth(network, year, station, location, channel)
         freq_ref=[5 10]; % frequences pour la 'grille' circulaire (ne pas indiquer le zero)
 
 
-        %Recherche auto des frequences et des angles representes-
+        %Recherche auto des frequences et des angles representes
         indf=find(fmin<= Vect_f(:) & Vect_f(:)<=fmax);
         f=Vect_f(indf);
         theta=0:Daz:pi;
@@ -318,13 +327,14 @@ function CERVINO_azimuth(network, year, station, location, channel)
 
         % close all
         % clear -FilList -ite -TOT -Site -Plan
-        clearvars -except filelist TOT ite TOT Site Plan fmax massimi theta f DVec FS savedir network station year location channel
+        clearvars -except filelist TOT ite TOT Site Plan fmax_limit massimi theta f DVec FS savedir network station year location channel
         close all
     end
 
     % cd('E:\Valeria\CERVINO\MH36\AZIMUTH_2015_2025')
     % save Massimi massimi theta f DVec
-    savename=["azimuth_" + fmax + "hz_" + station + "." + location + "." + channel + "." + year + ".mat"]
+    savename=["azimuth_" + fmax_limit + "hz_" + station + "." + location + "." + channel + "." + year + ".mat"]
+    % savename=["azimuth_bp_" + fmax_limit + "hz_" + station + "." + location + "." + channel + "." + year + ".mat"]
     save(savedir + "/" + savename, "massimi", "theta", "f", "DVec")
 end
     
